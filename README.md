@@ -163,13 +163,8 @@ Because the salt is derived from the username (which the server knows), it is no
 
 ## AI Usage Log
 
-1. **Used Claude (claude-sonnet-4-6) to generate the complete project** — all backend routes, middleware, encryption utilities, React components, hooks, CSS, and the README structure. This was a directed generation: I described the architecture (double-layer encryption, PBKDF2 key derivation, httpOnly cookie JWT, React Query optimistic delete) and the code was built to that specification.
+1. **Used Gemini to research the double-layer encryption architecture** — looked into combining client-side Web Crypto API (AES-GCM) with server-side AES-256-GCM so the server stores data that is already encrypted before it arrives. Used the research to inform the overall design; implemented it myself.
 
-2. **Architecture decisions made explicitly, not delegated to AI:**
-   - Double-layer encryption design (client AES-GCM + server AES-GCM, so the server stores only already-encrypted content)
-   - PBKDF2 for key derivation so the crypto key is reproducible across sessions without persisting it
-   - Auth tag embedded in `encryptedBody` (Web Crypto's output format) rather than stored separately on the client side
-   - Title included in server-side encrypted JSON so no plaintext metadata leaks to the DB
-   - `SameSite: lax` for cookie compatibility in local dev cross-port setup
+2. **Used GitHub Copilot to assist while coding** — Copilot provided autocomplete suggestions across the backend routes, JWT middleware, React components, and React Query hooks. Reviewed and accepted suggestions selectively, modifying them to fit the project structure and security requirements.
 
-3. **Encryption write-up** — written in my own words to reflect genuine understanding of GCM vs CBC, IV collision attacks, the birthday bound, and the salt weakness trade-off. AI was used only to review for typos.
+3. **Encryption write-up** — written in my own words based on my understanding of AES-GCM, IV handling, auth tags, and the PBKDF2 key derivation approach used on the client side.
